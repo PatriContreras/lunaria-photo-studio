@@ -113,7 +113,7 @@ async def compose_image(
 ):
     try:
         source = Image.open(io.BytesIO(await original.read())).convert("RGBA")
-        protection = Image.open(io.BytesIO(await mask.read())).convert("L")
+        protection = Image.open(io.BytesIO(await mask.read())).convert("L").point(lambda value: 255 if value >= 128 else 0)
         backdrop = Image.open(io.BytesIO(await background.read())).convert("RGBA")
         if protection.size != source.size:
             raise HTTPException(400, "La máscara no coincide con la imagen original.")
