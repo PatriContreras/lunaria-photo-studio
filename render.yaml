@@ -10,6 +10,8 @@ services:
         sync: false
       - key: OPENAI_IMAGE_MODEL
         value: gpt-image-1
+      - key: OPENAI_VISION_MODEL
+        value: gpt-4o-mini
       - key: CORS_ORIGINS
         value: https://lunaria-photo-studio.onrender.com
 
