@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: lunaria-photo-studio-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-1
+      - key: CORS_ORIGINS
+        value: https://lunaria-photo-studio.onrender.com
