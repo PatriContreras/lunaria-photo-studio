@@ -12,3 +12,12 @@ services:
         value: gpt-image-1
       - key: CORS_ORIGINS
         value: https://lunaria-photo-studio.onrender.com
+
+  - type: web
+    name: lunaria-photo-studio
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://lunaria-photo-studio-api.onrender.com
